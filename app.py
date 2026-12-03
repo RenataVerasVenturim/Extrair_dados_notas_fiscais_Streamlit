@@ -8,6 +8,7 @@ sem subir o Streamlit.
 from __future__ import annotations
 
 import io
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -17,6 +18,9 @@ from notas_fiscais.config import TesseractNaoEncontrado, obter_configuracao
 from notas_fiscais.documentos import nome_seguro
 from notas_fiscais.ocr import ErroOCR, versao_tesseract
 from notas_fiscais.pipeline import processar_lote
+
+#: Logo da instituicao, exibida na barra lateral.
+LOGO = Path(__file__).resolve().parent / "notas_fiscais" / "assets" / "logo.png"
 
 #: Rotulos exibidos na tabela de resultados.
 COLUNAS = {
@@ -40,6 +44,15 @@ def _configurar_pagina() -> None:
         page_icon="\U0001F4C4",
         layout="wide",
     )
+
+
+def _barra_lateral() -> None:
+    """Exibe o logo e o estado do ambiente na barra lateral."""
+    with st.sidebar:
+        if LOGO.is_file():
+            st.image(str(LOGO), width=90)
+        st.markdown("### Extrator de Notas Fiscais")
+        st.caption("Tesseract OCR + Streamlit")
 
 
 @st.cache_data(show_spinner=False)
@@ -136,6 +149,7 @@ def _baixar(quadro: pd.DataFrame, formato: str, rotulo: str, mime: str) -> None:
 def main() -> None:
     """Ponto de entrada da aplicacao Streamlit."""
     _configurar_pagina()
+    _barra_lateral()
 
     st.title("Extrator de dados de Notas Fiscais")
     st.caption(

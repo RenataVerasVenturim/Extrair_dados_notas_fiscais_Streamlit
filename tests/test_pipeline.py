@@ -81,6 +81,18 @@ class TestProcessarArquivo:
         )
         assert resultado.nome_arquivo == "minha_nota.png"
 
+    def test_sanitiza_nome_malicioso(self, config_sem_ocr):
+        """O nome exibido nunca deve conter componentes de diretorio."""
+        resultado = pipeline.processar_arquivo(
+            _png(), "../../../etc/passwd",
+            configuracao=config_sem_ocr,
+            extrator_ocr=_ocr_falso(TEXTO_SIMULADO),
+        )
+        assert "/" not in resultado.nome_arquivo
+        assert "\\" not in resultado.nome_arquivo
+        assert ".." not in resultado.nome_arquivo
+        assert resultado.nome_arquivo == "passwd"
+
     def test_documento_invalido_gera_erro_sem_excecao(self, config_sem_ocr):
         resultado = pipeline.processar_arquivo(
             b"conteudo invalido", "nota.pdf",

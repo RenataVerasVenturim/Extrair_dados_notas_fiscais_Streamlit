@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Iterable, Iterator
 
 from .config import Configuracao, obter_configuracao
-from .documentos import ErroDocumento, paginas_do_documento
+from .documentos import ErroDocumento, nome_seguro, paginas_do_documento
 from .extracao import extrair_dados
 from .ocr import ErroOCR, texto_da_imagem
 from .validacao import ResultadoExtracao
@@ -90,12 +90,14 @@ def processar_arquivo(
     configuracao = configuracao or obter_configuracao()
     inicio = time.perf_counter()
 
-    resultado = ResultadoArquivo(nome_arquivo=nome_arquivo)
+    # O nome enviado pelo cliente e sanitizeado: ele nunca e usado para
+    # construir caminhos e nao deve aparecer cru na interface.
+    resultado = ResultadoArquivo(nome_arquivo=nome_seguro(nome_arquivo))
 
     try:
         paginas = paginas_do_documento(
             conteudo,
-            nome_arquivo,
+            resultado.nome_arquivo,
             dpi=configuracao.dpi,
             max_paginas=configuracao.max_paginas,
         )

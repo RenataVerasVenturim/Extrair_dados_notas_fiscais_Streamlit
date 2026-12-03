@@ -4,7 +4,13 @@
       "Bash(PYTHONIOENCODING=utf-8 python -m pytest tests/test_extracao.py::TestRegressaoAmostrasReais -q)",
       "Bash(PYTHONIOENCODING=utf-8 python -)",
       "Bash(PYTHONIOENCODING=utf-8 python -m pytest tests/ -q)",
-      "Bash(python -c ':*)"
+      "Bash(python -c ':*)",
+      "Bash(mkdir -p notas_fiscais/assets)",
+      "Bash(cp static/logo.png notas_fiscais/assets/logo.png)",
+      "Bash(rm:*)",
+      "Bash(PYTHONIOENCODING=utf-8 timeout 40 python -m streamlit run app.py --server.headless true --server.port 8601 --browser.gatherUsageStats false)",
+      "Bash(PYTHONIOENCODING=utf-8 python -m pytest tests/ -q --cov=notas_fiscais --cov-report=term-missing)",
+      "Bash(PYTHONIOENCODING=utf-8 timeout 30 python -m streamlit run app.py --server.headless true --server.port 8602 --browser.gatherUsageStats false)"
     ]
   }
 }
