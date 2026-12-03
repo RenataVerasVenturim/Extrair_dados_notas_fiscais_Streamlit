@@ -1,0 +1,11 @@
+# Pacotes de SISTEMA necessarios (somente Linux/Docker).
+#
+# No Windows 10/11 o Tesseract e instalado pelo instalador oficial
+# (https://github.com/UB-Mannheim/tesseract/wiki) - veja o README.md.
+#
+#   sudo apt install -y $(cat packages.txt)
+#
+tesseract-ocr
+tesseract-ocr-por
+libgl1
+libglib2.0-0

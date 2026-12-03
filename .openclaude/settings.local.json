@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(PYTHONIOENCODING=utf-8 python -m pytest tests/test_extracao.py::TestRegressaoAmostrasReais -q)",
+      "Bash(PYTHONIOENCODING=utf-8 python -)",
+      "Bash(PYTHONIOENCODING=utf-8 python -m pytest tests/ -q)",
+      "Bash(python -c ':*)"
+    ]
+  }
+}

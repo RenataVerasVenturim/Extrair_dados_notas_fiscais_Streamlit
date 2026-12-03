@@ -1,0 +1,5 @@
+# Dependencias de desenvolvimento e testes
+-r requirements.txt
+
+pytest>=8.0,<10.0
+pytest-cov>=5.0,<8.0

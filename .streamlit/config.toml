@@ -1,0 +1,14 @@
+[theme]
+# Paleta herdada do tema original da aplicacao (arquivo static/style.css),
+# agora aplicada de forma nativa pelo Streamlit.
+base = "light"
+primaryColor = "#007bff"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f2f2"
+textColor = "#333333"
+
+[server]
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
